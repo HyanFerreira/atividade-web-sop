@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Documento extends Model
+{
+    use HasFactory;
+
+    protected $table = 'documentos';
+
+    protected $fillable = [
+        'usuario_id',
+        'tipo',
+        'numero',
+        'orgao_emissor',
+        'data_emissao',
+    ];
+
+    protected $casts = [
+        'data_emissao' => 'date',
+    ];
+
+    public function usuario()
+    {
+        return $this->belongsTo(Usuario::class);
+    }
+}
